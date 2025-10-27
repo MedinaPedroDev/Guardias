@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Guardias</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Sistema de Guardias</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="config-toggle" data-bs-toggle="modal" data-bs-target="#configModal">
+                            <i class="bi bi-gear"></i> Configuración
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <!-- Tabs -->
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="people-tab" data-bs-toggle="tab" data-bs-target="#people" type="button" role="tab">
+                    Personas
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="calendar-tab" data-bs-toggle="tab" data-bs-target="#calendar" type="button" role="tab">
+                    Calendario
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="assignments-tab" data-bs-toggle="tab" data-bs-target="#assignments" type="button" role="tab">
+                    Asignaciones
+                </button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="myTabContent">
+            <!-- People Tab -->
+            <div class="tab-pane fade show active" id="people" role="tabpanel">
+                <h2 class="mb-4">Gestión de Personas</h2>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Agregar Persona</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="person-form">
+                                    <div class="mb-3">
+                                        <label for="person-name" class="form-label">Nombre Completo</label>
+                                        <input type="text" class="form-control border-1 border-dark" id="person-name" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="person-gender" class="form-label">Sexo</label>
+                                        <select class="form-select border-1 border-dark" id="person-gender" required>
+                                            <option value="">Seleccionar...</option>
+                                            <option value="masculino">Masculino</option>
+                                            <option value="femenino">Femenino</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Agregar Persona</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-12">
+                        <h4>Lista de Personas</h4>
+                        <div id="people-list" class="row">
+                            <!-- People cards will be dynamically added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar Tab -->
+            <div class="tab-pane fade" id="calendar" role="tabpanel">
+                <h2 class="mb-4">Calendario de Guardias</h2>
+                
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <label for="month-select" class="form-label">Mes</label>
+                        <select class="form-select border-1 border-dark" id="month-select">
+                            <!-- Options will be populated by JavaScript -->
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="year-select" class="form-label">Año</label>
+                        <select class="form-select border-1 border-dark" id="year-select">
+                            <!-- Options will be populated by JavaScript -->
+                        </select>
+                    </div>
+                    <div class="col-md-4 d-flex align-items-end">
+                        <button class="btn btn-primary w-100" id="generate-guards">Generar Guardias</button>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-12">
+                        <div id="calendar-container">
+                            <!-- Calendar will be dynamically generated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assignments Tab -->
+            <div class="tab-pane fade" id="assignments" role="tabpanel">
+                <h2 class="mb-4">Asignaciones de Guardias</h2>
+                
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <label for="assign-month-select" class="form-label">Mes</label>
+                        <select class="form-select border-1 border-dark" id="assign-month-select">
+                            <!-- Options will be populated by JavaScript -->
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="assign-year-select" class="form-label">Año</label>
+                        <select class="form-select border-1 border-dark" id="assign-year-select">
+                            <!-- Options will be populated by JavaScript -->
+                        </select>
+                    </div>
+                    <div class="col-md-4 d-flex align-items-end">
+                        <button class="btn btn-primary w-100" id="view-assignments">Ver Asignaciones</button>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-12">
+                        <div id="assignments-container">
+                            <!-- Assignments table will be dynamically generated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Configuration Modal -->
+    <div class="modal fade" id="configModal" tabindex="-1" aria-labelledby="configModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="configModalLabel">Configuración de Guardias</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="config-section">
+                        <h6>Restricciones de Asignación</h6>
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" id="women-night-restriction" checked>
+                            <label class="form-check-label" for="women-night-restriction">
+                                Mujeres no hacen guardia de noche
+                            </label>
+                        </div>
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" id="same-day-restriction" checked>
+                            <label class="form-check-label" for="same-day-restriction">
+                                No asignar misma persona mismo día de la semana siguiente
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="config-section">
+                        <h6>Días de Descanso</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="day-rest-days" class="form-label">Días después de guardia diurna</label>
+                                <input type="number" class="form-control border-1 border-dark" id="day-rest-days" min="0" value="2">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="night-rest-days" class="form-label">Días después de guardia nocturna</label>
+                                <input type="number" class="form-control border-1 border-dark" id="night-rest-days" min="0" value="3">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="config-section">
+                        <h6>Días No Disponibles</h6>
+                        <div class="mb-3">
+                            <label class="form-label">Seleccionar persona y día no disponible</label>
+                            <div class="row mb-2 align-items-center justify-content-between">
+                                <div class="col-md-4 mb-2 mb-md-0">
+                                    <select class="form-select border-1 border-dark" id="unavailable-person">
+                                        <!-- Options will be populated by JavaScript -->
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-2 mb-md-0">
+                                    <select class="form-select border-1 border-dark" id="unavailable-day">
+                                        <option value="0">Domingo</option>
+                                        <option value="1">Lunes</option>
+                                        <option value="2">Martes</option>
+                                        <option value="3">Miércoles</option>
+                                        <option value="4">Jueves</option>
+                                        <option value="5">Viernes</option>
+                                        <option value="6">Sábado</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2 mb-2 mb-md-0">
+                                    <select class="form-select border-1 border-dark" id="unavailable-shift">
+                                        <option value="dia">Día</option>
+                                        <option value="noche">Noche</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <button class="btn btn-sm btn-outline-primary w-100" id="add-unavailable">Agregar</button>
+                                </div>
+                            </div>
+                            <div id="unavailable-list">
+                                <!-- Unavailable days will be listed here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" id="save-config">Guardar Configuración</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script defer src="./js/app.js"></script>
+</body>
+</html>
